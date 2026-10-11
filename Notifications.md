@@ -73,4 +73,4 @@ sites:
 Test any change with `uv run pulsecheck test-notify` (it uses the global `notify`).
 
 ## Messages
-The texts are the built-in defaults and can be changed with `messages:` in the YAML (keys `down`, `degraded`, `up`, `test`). See [Configuration](Configuration.md#messages).
+The texts are the built-in defaults and can be changed with `messages:` in the YAML (keys `down`, `reminder`, `degraded`, `up`, `ssl_warn`, `test`). See the [YAML reference](YAML-Reference).

@@ -28,8 +28,9 @@ Notes
 Both have their own cron and their own limits (Vercel Hobby: one run per day; Cloudflare Free: 10 ms CPU per run). Setup and every limit are on the [Serverless](Serverless) page.
 
 ## Linux cron
+The easy way: `pulsecheck init` adds the cron job for you (see [Commands](Commands)). By hand, in `crontab -e`:
 ```bash
 # crontab -e
-*/5 * * * * cd /opt/pulsecheck && TG_TOKEN=xxx TG_CHAT=@mychannel API_TOKEN=xxx flock -n /tmp/pulsecheck.lock uv run pulsecheck -c pulsecheck.yml run >> /var/log/pulsecheck.log 2>&1
+*/5 * * * * PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" flock -n /tmp/pulsecheck.lock pulsecheck run >> $HOME/pulsecheck.log 2>&1
 ```
-State lives in `state_file` on disk. `flock -n` prevents overlapping runs. For secrets, use an env file loaded by a small wrapper script instead of writing them in the crontab.
+pulsecheck finds `~/.config/pulsecheck/pulsecheck.yml` and the `.env` file next to it, so no secrets go into the crontab. State lives in `state_file` on disk. `flock -n` prevents overlapping runs.

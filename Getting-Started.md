@@ -3,7 +3,7 @@
 **Language:** English · [فارسی](FA-Getting-Started)
 
 ## Install
-The package on PyPI is called **`pulsecheckcli`**; the command it installs is **`pulsecheck`**.
+The package on PyPI is called **`pulsecheckcli`**; the command it installs is **`pulsecheck`**, and **`pck`** is a shorter alias for the same command.
 ```bash
 uv tool install pulsecheckcli     # or: pipx install pulsecheckcli   (available after the first PyPI release)
 pulsecheck init                   # config + .env + shoutrrr + cron job

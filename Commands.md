@@ -3,7 +3,7 @@
 **Language:** English · [فارسی](FA-Commands)
 
 ```
-pulsecheck [-c FILE] <command>
+pulsecheck [-c FILE] <command>      # `pck` is a shorter alias: pck status, pck run, ...
 ```
 Without `-c`, pulsecheck uses `./pulsecheck.yml`, then `~/.config/pulsecheck/pulsecheck.yml`. A `.env` file **next to the config file** is loaded automatically (variables already set in the environment win; empty `KEY=` lines count as not set).
 
