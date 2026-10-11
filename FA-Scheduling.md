@@ -7,17 +7,20 @@
 pulsecheck یک‌بار اجرا می‌شود و تمام می‌شود. باید چیز دیگری هر چند دقیقه یک‌بار آن را راه بیندازد. یکی از روش‌های زیر را انتخاب کنید.
 
 ## GitHub Actions
-1. در مخزن روی **Use this template** بزنید. کپی **خصوصی** بهتر است، چون `pulsecheck.yml` نام سرورهای شما را در خود دارد.
-2. `pulsecheck.example.yml` را به `pulsecheck.yml` کپی کنید، ویرایش کنید و commit بزنید. توکن‌ها را به شکل `${VAR}` بنویسید.
-3. هر متغیر را در Settings ← Secrets and variables ← Actions به‌عنوان secret اضافه کنید و اسمش را در بخش `env:` مرحله‌ی **Run checks** در `.github/workflows/monitor.yml` بیاورید. قالب `TG_TOKEN`، `TG_CHAT` و `API_TOKEN` را از قبل دارد.
+سریع‌ترین راه، قالب حداقلی [arian24b/pulsecheck-template](https://github.com/arian24b/pulsecheck-template) است. فقط چهار فایل دارد: `pulsecheck.yml`، یک workflow، یک README کوتاه و `.gitignore`. workflow بسته‌ی `pulsecheckcli` را از PyPI نصب می‌کند، پس هیچ کد منبعی وارد مخزن شما نمی‌شود.
+1. روی **Use this template** ← *Create a new repository* بزنید و گزینه‌ی **Private** را انتخاب کنید، چون `pulsecheck.yml` نام سرورهای شما را در خود دارد.
+2. `pulsecheck.yml` را ویرایش کنید: سایت‌هایتان را زیر `sites:` بگذارید و توکن‌ها را به شکل `${VAR}` نگه دارید.
+3. هر متغیر را در Settings ← Secrets and variables ← Actions به‌عنوان secret اضافه کنید و اسمش را زیر `env:` در `.github/workflows/monitor.yml` بیاورید. قالب `TG_TOKEN` و `TG_CHAT` را از قبل دارد.
 4. یک‌بار از **Actions ← monitor ← Run workflow** اجرایش کنید.
 
 چند نکته:
-- workflow داخل خود مخزن قالب اجرا نمی‌شود (شرط `github.repository != 'arian24b/pulsecheck'`). اگر کپی‌تان را تغییر نام بدهید هم درست کار می‌کند.
+- workflow هر ۵ دقیقه اجرا می‌شود. در خود مخزن قالب فقط وقتی دستی اجرا کنید کار می‌کند، پس زمان‌بندی فقط برای کپی شما فعال است.
+- در هر اجرا `pulsecheckcli>=0.1,<1` با `uvx` نصب می‌شود. برای قفل کردن روی یک نسخه‌ی مشخص، مقدار `PULSECHECK:` را در `env:` ی workflow عوض کنید.
 - shoutrrr از image داکر اجرا می‌شود. Docker روی runnerهای اوبونتوی گیت‌هاب از قبل نصب است و چیزی لازم نیست نصب کنید.
 - workflow خروجی `pulsecheck status --md` را در خلاصه‌ی اجرا می‌نویسد، پس هر اجرا بدون داشبورد وضعیت فعلی را نشان می‌دهد.
 - وضعیت با `actions/cache` ذخیره می‌شود: جدیدترین مورد بازیابی می‌شود و بعد از هر اجرا دوباره ذخیره می‌شود. هیچ commitی زده نمی‌شود.
 - گیت‌هاب ممکن است اجرای زمان‌بندی‌شده را چند دقیقه عقب بیندازد، و اگر ۶۰ روز در مخزن فعالیتی نباشد زمان‌بندی را غیرفعال می‌کند.
+- مخزن اصلی `pulsecheck` هم یک `monitor.yml` دارد که از کد منبع checkout شده استفاده می‌کند (`uv run`)؛ فقط اگر کل پروژه را clone کرده‌اید به کارتان می‌آید.
 
 ## GitLab CI
 1. مخزن را در GitLab بگذارید و `pulsecheck.yml` خودتان را commit کنید.

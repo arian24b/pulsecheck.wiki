@@ -59,7 +59,7 @@ Upstash free plan: 500K commands per month, 256 MB. One run uses 2 commands (abo
 | workers.dev | From the test machine requests reached the Worker (it logged them) but replies never came back, so `/status` and `/run` were checked only against fakes | Use your own domain or check from another network. |
 
 ## Vercel setup
-1. Copy `pulsecheck.example.yml` to `pulsecheck.yml` in a **private** copy of the template, edit it (use `${VAR}` for secrets) and commit it.
+1. Copy `pulsecheck.example.yml` to `pulsecheck.yml` in a **private** fork or clone of the whole repository (the minimal template has no Vercel or Cloudflare files), edit it (use `${VAR}` for secrets) and commit it.
 2. `vercel` (or import the repo in the dashboard). Vercel finds `app.py`.
 3. State store: `vercel integration add upstash/upstash-kv`. The first time, open the link it prints and accept Upstash's terms; then run the command again. It injects `KV_REST_API_URL` and `KV_REST_API_TOKEN` (also accepted: `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`).
 4. Environment variables: `CRON_SECRET` (random, 16+ characters; Vercel sends it as `Authorization: Bearer …`, and the endpoints refuse everything else) plus every `${VAR}` in your YAML.

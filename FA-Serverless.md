@@ -61,7 +61,7 @@ pulsecheck روی **Vercel** (cron job به‌علاوه‌ی تابع پایت�
 | workers.dev | درخواست‌ها از ماشین تست به Worker می‌رسید (لاگ می‌زد) ولی پاسخ برنمی‌گشت؛ برای همین `/status` و `/run` فقط با داده‌ی ساختگی تست شدند | از دامنه‌ی خودتان استفاده کنید، یا از شبکه‌ی دیگری امتحان کنید. |
 
 ## راه‌اندازی Vercel
-1. در یک کپی **خصوصی** از قالب، `pulsecheck.example.yml` را به `pulsecheck.yml` کپی کنید، ویرایشش کنید (برای رمزها `${VAR}`) و commit بزنید.
+1. در یک fork یا clone **خصوصی** از کل مخزن (قالب حداقلی فایل‌های Vercel و Cloudflare را ندارد)، `pulsecheck.example.yml` را به `pulsecheck.yml` کپی کنید، ویرایشش کنید (برای رمزها `${VAR}`) و commit بزنید.
 2. دستور `vercel` را اجرا کنید (یا مخزن را در داشبورد import کنید). Vercel خودش `app.py` را پیدا می‌کند.
 3. ذخیره‌ساز وضعیت: `vercel integration add upstash/upstash-kv`. بار اول لینکی که چاپ می‌شود را باز کنید، شرایط Upstash را بپذیرید و دستور را دوباره اجرا کنید. این کار `KV_REST_API_URL` و `KV_REST_API_TOKEN` را به پروژه اضافه می‌کند (`UPSTASH_REDIS_REST_URL` و `UPSTASH_REDIS_REST_TOKEN` هم پذیرفته می‌شود).
 4. متغیرهای محیطی: `CRON_SECRET` (تصادفی و دست‌کم ۱۶ کاراکتر؛ Vercel آن را به‌شکل `Authorization: Bearer …` می‌فرستد و endpointها هر درخواست دیگری را رد می‌کنند) و هر `${VAR}` که در YAML به کار برده‌اید.

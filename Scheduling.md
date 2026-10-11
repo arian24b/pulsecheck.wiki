@@ -5,17 +5,20 @@
 pulsecheck runs once and exits. Something else starts it every few minutes. Pick one.
 
 ## GitHub Actions
-1. Click **Use this template** on the repository (prefer a **private** copy, because your `pulsecheck.yml` lists your hosts).
-2. Copy `pulsecheck.example.yml` to `pulsecheck.yml`, edit it and commit it. Keep tokens as `${VARS}`.
-3. Add each variable as a secret (Settings → Secrets and variables → Actions) and list it in the `env:` of the **Run checks** step in `.github/workflows/monitor.yml`. The template already lists `TG_TOKEN`, `TG_CHAT` and `API_TOKEN`.
+The quickest way is the minimal template, [arian24b/pulsecheck-template](https://github.com/arian24b/pulsecheck-template). It has only four files: `pulsecheck.yml`, one workflow, a short README and a `.gitignore`. The workflow installs `pulsecheckcli` from PyPI, so no source code is copied into your repository.
+1. Click **Use this template** → *Create a new repository*, and choose **Private** (your `pulsecheck.yml` lists your hosts).
+2. Edit `pulsecheck.yml`: put your sites under `sites:` and keep tokens as `${VARS}`.
+3. Add each variable as a secret (Settings → Secrets and variables → Actions) and list it under `env:` in `.github/workflows/monitor.yml`. The template already lists `TG_TOKEN` and `TG_CHAT`.
 4. Run it once with **Actions → monitor → Run workflow**.
 
 Notes
-- The workflow does not run inside the template repository itself (`github.repository != 'arian24b/pulsecheck'`). If you rename your copy this still works.
+- The workflow runs every 5 minutes. In the template repository itself it only runs when started by hand, so your copy is the only one that is scheduled.
+- It installs `pulsecheckcli>=0.1,<1` with `uvx` on every run. To pin an exact version, change `PULSECHECK:` in the workflow's `env:`.
 - shoutrrr runs from its docker image (Docker is preinstalled on GitHub's Ubuntu runners), so there is nothing to install.
 - The workflow also writes `pulsecheck status --md` to the run summary, so each run shows the current state without a dashboard.
 - State is stored with `actions/cache` (restored from the newest entry, saved after each run). No commits are made.
 - GitHub may delay scheduled runs by several minutes and disables schedules in repositories with no activity for 60 days.
+- The main `pulsecheck` repository also contains a `monitor.yml` that uses the checked-out source (`uv run`); use it only if you cloned the whole project.
 
 ## GitLab CI
 1. Push the repository to GitLab and commit your `pulsecheck.yml`.

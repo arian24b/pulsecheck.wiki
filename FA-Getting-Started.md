@@ -29,7 +29,7 @@ curl -fsSL https://raw.githubusercontent.com/arian24b/pulsecheck/main/install.sh
 ### گرفتن کد
 ```bash
 git clone https://github.com/arian24b/pulsecheck && cd pulsecheck
-# یا در گیت‌هاب «Use this template» را بزنید تا کپی خودتان ساخته شود
+# (برای اجرا روی GitHub Actions با کمترین فایل، از قالب استفاده کنید: https://github.com/arian24b/pulsecheck-template)
 uv sync
 cp pulsecheck.example.yml pulsecheck.yml
 ```

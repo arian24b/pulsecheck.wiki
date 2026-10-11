@@ -27,7 +27,7 @@ It installs `uv` if missing, runs `uv tool install --upgrade pulsecheckcli` (if 
 ### Get the code
 ```bash
 git clone https://github.com/arian24b/pulsecheck && cd pulsecheck
-# or click "Use this template" on GitHub to get your own copy
+# (for a GitHub Actions setup with the fewest files use the template: https://github.com/arian24b/pulsecheck-template)
 uv sync
 cp pulsecheck.example.yml pulsecheck.yml
 ```
