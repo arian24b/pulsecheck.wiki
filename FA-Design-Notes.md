@@ -54,13 +54,13 @@ pulsecheck چطور ساخته شده، چرا به این شکل، و در را
 | build در Vercel | `.python-version` با مقدار 3.15 خطا می‌دهد (`No interpreter found`) | `build.env.UV_PYTHON=3.14` در `vercel.json` |
 | اجرا در Vercel | توابع روی پایتون ۳٫۱۲٫۱۴ اجرا شدند؛ `ping` و Docker نبود، `/tmp` قابل نوشتن بود، HTTPS خروجی و اجرای فایل اجرایی دانلودشده کار کرد | shoutrrr در صورت نیاز دانلود می‌شود |
 | deploy در Vercel | یک فایل ۲۰ مگابایتی در آپلود باعث شد deploy گیر کند | هیچ فایل اجرایی‌ای آپلود نمی‌کنیم؛ هنگام اجرا دانلود می‌شود |
-| Upstash در Vercel | صاحب حساب باید شرایط را در مرورگر بپذیرد | مستند شد؛ با اسکریپت نمی‌شود تستش کرد |
+| Upstash در Vercel | صاحب حساب باید یک‌بار شرایط Upstash را در مرورگر بپذیرد؛ بعد از آن `vercel integration add upstash/upstash-kv` پایگاه Redis را می‌سازد و `KV_REST_API_URL` و `KV_REST_API_TOKEN` را تزریق می‌کند | مستند شد و با پایگاه داده‌ی واقعی تست شد |
 | دام‌های تست | `pkill -f` خط فرمان خودش را هم می‌گرفت و شل را می‌کشت؛ `__init__.py` خالی در بعضی آپلودها حذف می‌شود؛ ping به `192.0.2.1` پشت بعضی شبکه‌ها موفق می‌شود | در تست‌ها و اسکریپت‌ها کنار گذاشته شدند |
 
 ## چه چیزی تست شده و چه چیزی نه
 - **خودکار** (۲۸ تست، CI روی پایتون ۳٫۱۲ تا ۳٫۱۵): ماشین حالت؛ جریان‌های موتور (down، up، degraded، یادآوری، گواهی، maintenance، برچسب، interval)؛ قاعده‌های تنظیمات؛ ارسال‌کننده‌های HTTP؛ بار OpenTelemetry؛ `.env`؛ بلوک cron؛ `init`؛ انتخاب دستور update؛ checksum دانلود shoutrrr؛ handler مربوط به Vercel با Redis ساختگی؛ Worker و **bundle ساخته‌شده‌ی** Worker با ماژول‌های ساختگی محیط اجرا.
-- **دستی روی سرویس‌های واقعی:** خط‌لوله‌ی انتشار (نسخه، تگ، GitHub release، آپلود در PyPI و `uv tool install pulsecheckcli`)، یک Worker کلودفلر (deploy، اجرای cron، وضعیت در KV، رسیدن وب‌هوک، لاگ‌ها) و یک تابع Vercel (deploy، احراز هویت، خواندن تنظیمات، اجرای shoutrrr).
-- **با سرویس واقعی تست نشده:** Upstash Redis از Vercel؛ endpointهای `/status` و `/run` در Worker؛ `crontab` روی یک سیستم واقعی (یک نمونه‌ی ساختگی به کار رفت)؛ رسیدن پیام تلگرام، اسلک و … از ارسال‌کننده‌های HTTP داخلی (فقط شکل بار و `shoutrrr verify` آدرس‌ها بررسی شد).
+- **دستی روی سرویس‌های واقعی:** خط‌لوله‌ی انتشار (نسخه، تگ، GitHub release، آپلود در PyPI و `uv tool install pulsecheckcli`)، یک Worker کلودفلر (deploy، اجرای cron، وضعیت در KV، رسیدن وب‌هوک، لاگ‌ها) و یک تابع Vercel با Upstash Redis (deploy، احراز هویت، خواندن تنظیمات، ماندن وضعیت بین اجراها، `/api/status` و اجرای shoutrrr).
+- **با سرویس واقعی تست نشده:** endpointهای `/status` و `/run` در Worker؛ `crontab` روی یک سیستم واقعی (یک نمونه‌ی ساختگی به کار رفت)؛ رسیدن پیام تلگرام، اسلک و … از ارسال‌کننده‌های HTTP داخلی (فقط شکل بار و `shoutrrr verify` آدرس‌ها بررسی شد).
 
 ## فرایند انتشار
 پروژه‌ی PyPI اسمش **`pulsecheckcli`** است و دستورها `pulsecheck` و اسم کوتاه `pck` هستند. انتشار خودکار است و از Conventional Commits تبعیت می‌کند (`feat` نسخه‌ی minor می‌سازد، `fix` و `perf` نسخه‌ی patch). وقتی CI روی `main` سبز شود، `publish.yml` اجرا می‌شود و python-semantic-release مقدار `version` در `pyproject.toml` را بالا می‌برد، `CHANGELOG.md` را به‌روز می‌کند، تگ `vX.Y.Z` را می‌زند و GitHub release را می‌سازد. بعد با Trusted Publisher (environment به اسم `pypi`، بدون توکن) بسته را build و در PyPI منتشر می‌کند. هیچ مرحله‌ی دستی‌ای لازم نیست؛ با *Run workflow* هم می‌شود سطح افزایش نسخه را اجباری کرد. نسخه‌ی 0.1.0 در ۱۱ اکتبر ۲۰۲۶ همین‌طور منتشر شد. فایل `CONTRIBUTING.md` در مخزن را ببینید.

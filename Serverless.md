@@ -8,7 +8,7 @@ pulsecheck can run on **Vercel** (cron job + Python function) and **Cloudflare W
 
 ## What was tested for real (2026-10-11)
 - **Cloudflare:** deployed with `cf deploy`, ran from its own cron trigger every 5 minutes, checked sites, wrote state to KV, sent a reminder through a webhook (HTTP 200), and logged to Workers Logs. A failing ntfy.sh alert returned HTTP 429 and was logged as `notify failed` without stopping the run.
-- **Vercel:** deployed, the endpoint rejected a missing secret (401), accepted the right one, loaded the config, and a function **downloaded and ran the real shoutrrr** and sent a message. The state store (Upstash Redis) was **not** tested: it needs you to accept Upstash's terms in the browser, which cannot be done for you.
+- **Vercel:** deployed, the endpoint rejected a missing secret (401), accepted the right one, loaded the config, and a function **downloaded and ran the real shoutrrr** and sent a message. With a real **Upstash Redis** attached, two forced runs checked both sites, kept the state between runs, sent the alert through a webhook, and `/api/status` read the state back (`?format=text`, `?tag=`).
 - Both the Vercel handler and the Worker also run in the automated tests against fakes.
 
 ## What works where

@@ -52,13 +52,13 @@ That is why the same engine runs from cron, GitHub Actions, GitLab CI, Vercel an
 | Vercel build | `.python-version` 3.15 fails (`No interpreter found`) | `build.env.UV_PYTHON=3.14` in `vercel.json` |
 | Vercel runtime | Functions ran Python 3.12.14, no `ping`, no Docker, `/tmp` writable, outbound HTTPS and running a downloaded binary work | Download shoutrrr on demand |
 | Vercel deploy | A 20 MB binary in the upload made the deploy hang | Never ship binaries; download at run time |
-| Upstash on Vercel | Needs the user to accept terms in the browser | Documented; not testable by a script |
+| Upstash on Vercel | The account owner must accept Upstash's terms once in the browser; after that `vercel integration add upstash/upstash-kv` provisions Redis and injects `KV_REST_API_URL` / `KV_REST_API_TOKEN` | Documented; tested with a real database |
 | Test pitfalls | `pkill -f` matched its own command line and killed the shell; an empty `__init__.py` is dropped from some uploads; a ping to `192.0.2.1` can succeed behind some networks | Avoided in tests and scripts |
 
 ## Tested vs not tested
 - Automated (28 tests, CI on Python 3.12–3.15): state machine, engine flows (down/up/degraded/reminder/certificate/maintenance/tags/interval), config rules, HTTP senders, OpenTelemetry payloads, `.env`, cron block, `init`, update command choice, shoutrrr download checksum, the Vercel handler against a fake Redis, the Worker and the **generated** Worker bundle against fake runtime modules.
-- By hand on real services: the release pipeline (version, tag, GitHub release, PyPI upload, `uv tool install pulsecheckcli`); a Cloudflare Worker (deploy, cron run, KV state, webhook delivery, logs) and a Vercel function (deploy, auth, config load, running shoutrrr).
-- **Not tested for real:** Upstash Redis from Vercel; the Worker's `/status` and `/run` endpoints; `crontab` on a real system (a fake was used); Telegram/Slack/etc. delivery from the built-in HTTP senders (only payload shape and `shoutrrr verify` of the URLs); PyPI publishing (needs the first release).
+- By hand on real services: the release pipeline (version, tag, GitHub release, PyPI upload, `uv tool install pulsecheckcli`); a Cloudflare Worker (deploy, cron run, KV state, webhook delivery, logs) and a Vercel function with Upstash Redis (deploy, auth, config load, state kept between runs, `/api/status`, running shoutrrr).
+- **Not tested for real:** the Worker's `/status` and `/run` endpoints; `crontab` on a real system (a fake was used); Telegram/Slack/etc. delivery from the built-in HTTP senders (only payload shape and `shoutrrr verify` of the URLs); PyPI publishing (needs the first release).
 
 ## Release process
 PyPI project **`pulsecheckcli`**; the commands are `pulsecheck` and the alias `pck`. Releases are automatic and driven by Conventional Commits (`feat` → minor, `fix`/`perf` → patch). After CI passes on `main`, `publish.yml` runs python-semantic-release: it bumps `version` in `pyproject.toml`, updates `CHANGELOG.md`, tags `vX.Y.Z`, creates the GitHub release, then builds and uploads to PyPI with a Trusted Publisher (environment `pypi`, no token). There is no manual step; *Run workflow* can also force a bump level. The first release, 0.1.0, was published this way on 2026-10-11. See `CONTRIBUTING.md` in the repository.
