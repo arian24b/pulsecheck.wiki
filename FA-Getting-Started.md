@@ -7,7 +7,7 @@
 ## نصب
 بسته‌ی PyPI اسمش **`pulsecheckcli`** است، اما دستوری که نصب می‌کند **`pulsecheck`** نام دارد. اسم کوتاه‌تر **`pck`** هم همان کار را می‌کند.
 ```bash
-uv tool install pulsecheckcli     # یا: pipx install pulsecheckcli   (بعد از اولین انتشار در PyPI)
+uv tool install pulsecheckcli     # یا: pipx install pulsecheckcli
 pulsecheck init                   # تنظیمات، .env، shoutrrr و cron job
 pulsecheck env                    # توکن‌ها را در فایل .env بنویسید
 pulsecheck validate && pulsecheck test-notify
@@ -18,7 +18,7 @@ pulsecheck validate && pulsecheck test-notify
 ```bash
 curl -fsSL https://raw.githubusercontent.com/arian24b/pulsecheck/main/install.sh | bash
 ```
-اگر `uv` نصب نباشد آن را نصب می‌کند، بعد `uv tool install --upgrade pulsecheckcli` را اجرا می‌کند و در آخر `pulsecheck init` را. تا وقتی اولین نسخه در PyPI منتشر نشده، به‌جای آن از مخزن گیت‌هاب نصب می‌کند. `init` اگر ترمینال در دسترس باشد پیش از دانلود shoutrrr و افزودن cron job می‌پرسد، وگرنه با `--yes` کار می‌کند. هر آرگومان اضافه به `init` می‌رسد: `... | bash -s -- --no-cron`. اگر چیز دیگری می‌خواهید نصب شود، `PULSECHECK_SOURCE` را بگذارید، مثلاً `PULSECHECK_SOURCE=git+https://github.com/arian24b/pulsecheck@main`. برای ارتقا دوباره همین خط را اجرا کنید یا از `pulsecheck update` استفاده کنید.
+اگر `uv` نصب نباشد آن را نصب می‌کند، بعد `uv tool install --upgrade pulsecheckcli` را اجرا می‌کند و در آخر `pulsecheck init` را. اگر به PyPI دسترسی نباشد، به‌جای آن از مخزن گیت‌هاب نصب می‌کند. `init` اگر ترمینال در دسترس باشد پیش از دانلود shoutrrr و افزودن cron job می‌پرسد، وگرنه با `--yes` کار می‌کند. هر آرگومان اضافه به `init` می‌رسد: `... | bash -s -- --no-cron`. اگر چیز دیگری می‌خواهید نصب شود، `PULSECHECK_SOURCE` را بگذارید، مثلاً `PULSECHECK_SOURCE=git+https://github.com/arian24b/pulsecheck@main`. برای ارتقا دوباره همین خط را اجرا کنید یا از `pulsecheck update` استفاده کنید.
 
 ## نصب دستی
 ### پیش‌نیازها

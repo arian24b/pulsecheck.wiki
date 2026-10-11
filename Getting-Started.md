@@ -5,7 +5,7 @@
 ## Install
 The package on PyPI is called **`pulsecheckcli`**; the command it installs is **`pulsecheck`**, and **`pck`** is a shorter alias for the same command.
 ```bash
-uv tool install pulsecheckcli     # or: pipx install pulsecheckcli   (available after the first PyPI release)
+uv tool install pulsecheckcli     # or: pipx install pulsecheckcli
 pulsecheck init                   # config + .env + shoutrrr + cron job
 pulsecheck env                    # put your tokens in the .env file
 pulsecheck validate && pulsecheck test-notify
@@ -16,7 +16,7 @@ See [Commands](Commands) for what each command does and [YAML reference](YAML-Re
 ```bash
 curl -fsSL https://raw.githubusercontent.com/arian24b/pulsecheck/main/install.sh | bash
 ```
-It installs `uv` if missing, runs `uv tool install --upgrade pulsecheckcli` (until the first PyPI release it installs from the GitHub repository instead), then runs `pulsecheck init`. If a terminal is available, `init` asks before it downloads shoutrrr and adds the cron job; without one it runs with `--yes`. Extra arguments go to `init`: `... | bash -s -- --no-cron`. To install something else set `PULSECHECK_SOURCE`, for example `PULSECHECK_SOURCE=git+https://github.com/arian24b/pulsecheck@main`. Run it again to upgrade (or use `pulsecheck update`).
+It installs `uv` if missing, runs `uv tool install --upgrade pulsecheckcli` (if PyPI cannot be reached it installs from the GitHub repository instead), then runs `pulsecheck init`. If a terminal is available, `init` asks before it downloads shoutrrr and adds the cron job; without one it runs with `--yes`. Extra arguments go to `init`: `... | bash -s -- --no-cron`. To install something else set `PULSECHECK_SOURCE`, for example `PULSECHECK_SOURCE=git+https://github.com/arian24b/pulsecheck@main`. Run it again to upgrade (or use `pulsecheck update`).
 
 ## Manual install
 ### Requirements

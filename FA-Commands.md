@@ -44,6 +44,6 @@ pulsecheck [-c FILE] <command>      # pck همان دستور با اسم کوت
 تشخیص می‌دهد pulsecheck چطور نصب شده و ارتقای مناسب را اجرا می‌کند: `uv tool upgrade pulsecheckcli`، `pipx upgrade pulsecheckcli`، `git pull` برای clone گیت، یا `pip install --upgrade pulsecheckcli`. دستور را پیش از اجرا چاپ می‌کند.
 
 ## نصب از PyPI
-بعد از انتشار اولین نسخه: `uv tool install pulsecheckcli` (یا `pipx install pulsecheckcli`) و بعد `pulsecheck init`. پروژه‌ی PyPI اسمش `pulsecheckcli` است و دستور همچنان `pulsecheck` (یا `pck`) است. نسخه‌ها از گیت‌هاب و با PyPI Trusted Publisher منتشر می‌شوند، یعنی هیچ توکنی جایی ذخیره نمی‌شود.
+`uv tool install pulsecheckcli` (یا `pipx install pulsecheckcli`) و بعد `pulsecheck init`. پروژه‌ی PyPI اسمش `pulsecheckcli` است و دستور همچنان `pulsecheck` (یا `pck`) است. نسخه‌ها از گیت‌هاب و با PyPI Trusted Publisher منتشر می‌شوند، یعنی هیچ توکنی جایی ذخیره نمی‌شود.
 
 </div>

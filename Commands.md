@@ -42,4 +42,4 @@ Sends the `test` message to the global alert URLs and to every site-level `notif
 Finds out how pulsecheck was installed and runs the right upgrade: `uv tool upgrade pulsecheckcli`, `pipx upgrade pulsecheckcli`, `git pull` for a git clone, or `pip install --upgrade pulsecheckcli`. It prints the command before running it.
 
 ## Install from PyPI
-After the first release is published: `uv tool install pulsecheckcli` (or `pipx install pulsecheckcli`), then `pulsecheck init`. The PyPI project is `pulsecheckcli`; the command stays `pulsecheck`. Releases are published from GitHub with a PyPI Trusted Publisher (no token is stored).
+`uv tool install pulsecheckcli` (or `pipx install pulsecheckcli`), then `pulsecheck init`. The PyPI project is `pulsecheckcli`; the command stays `pulsecheck`. Releases are published from GitHub with a PyPI Trusted Publisher (no token is stored).
