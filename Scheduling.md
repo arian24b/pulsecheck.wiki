@@ -13,6 +13,7 @@ pulsecheck runs once and exits. Something else starts it every few minutes. Pick
 Notes
 - The workflow does not run inside the template repository itself (`github.repository != 'arian24b/pulsecheck'`). If you rename your copy this still works.
 - shoutrrr runs from its docker image (Docker is preinstalled on GitHub's Ubuntu runners), so there is nothing to install.
+- The workflow also writes `pulsecheck status --md` to the run summary, so each run shows the current state without a dashboard.
 - State is stored with `actions/cache` (restored from the newest entry, saved after each run). No commits are made.
 - GitHub may delay scheduled runs by several minutes and disables schedules in repositories with no activity for 60 days.
 

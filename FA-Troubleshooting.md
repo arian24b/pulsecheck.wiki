@@ -23,6 +23,13 @@
 | `skipped, type 'tcp' is not supported on this platform` | Cloudflare فقط بررسی HTTP دارد؛ Vercel هم `ping` را رد می‌کند. |
 | اجرای Cloudflare با «exceeded CPU time» متوقف می‌شود | پلن رایگان برای هر اجرای cron ۱۰ میلی‌ثانیه CPU می‌دهد. پلن پولی را استفاده کنید. |
 | خطای نوشتن KV در Cloudflare بعد از چند ساعت | KV رایگان روزی ۱۰۰۰ نوشتن می‌دهد؛ cron یک‌دقیقه‌ای ۱۴۴۰ می‌خواهد. بازه ۲ دقیقه یا بیشتر یا پلن پولی. |
+| `config error: ...: unknown key(s) [...]` | یک کلید غلط نوشته شده یا وجود ندارد. پیام نام کلید و جایش را می‌گوید. |
+| هشدار گواهی نمی‌آید | `ssl_warn_days` فقط برای سایت‌های https است و گواهی باید در کمتر از این تعداد روز منقضی شود. روی Cloudflare هم اجرا نمی‌شود. |
+| یادآوری‌ها تکرار نمی‌شوند | `remind_every` به دقیقه است و بعد از اولین هشدار `down` شروع می‌شود؛ هشدارهای بازه maintenance حذف می‌شوند. |
+| `no config found. Run pulsecheck init` | نه `./pulsecheck.yml` هست و نه `~/.config/pulsecheck/pulsecheck.yml`. `pulsecheck init` را اجرا کنید یا `-c FILE` بدهید. |
+| `env var X is not set` با اینکه `.env` را پر کرده‌ام | فایل `.env` باید **کنار فایل تنظیم** باشد و خط به شکل `X=value`؛ مقدار خالی تنظیم‌نشده حساب می‌شود. `pulsecheck env` نشان می‌دهد کدام‌ها هنوز خالی‌اند. |
+| `pulsecheck init` می‌گوید crontab نیست | cron را نصب کنید (`sudo apt install cron`) یا از `--no-cron` و یک systemd timer استفاده کنید. |
+| OpenTelemetry: `otel export failed: HTTP 4xx` | endpoint یا هدر احراز هویت اشتباه است. endpoint آدرس پایه است (مثلاً پورت ۴۳۱۸)؛ `/v1/metrics` و `/v1/logs` خودکار اضافه می‌شود. |
 
 نکته برای اشکال‌زدایی: `uv run pulsecheck run --force` برای هر سایت یک خط با وضعیت، زمان و خطا چاپ می‌کند.
 

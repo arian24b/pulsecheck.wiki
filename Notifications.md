@@ -35,7 +35,26 @@ shoutrrr docs telegram   # options for one service
 shoutrrr verify --url "<url>"   # check a URL without sending
 shoutrrr generate telegram      # build a URL interactively
 ```
-**Vercel and Cloudflare Workers** cannot run shoutrrr, so they send alerts with plain HTTPS calls and understand only `telegram://`, `discord://`, `ntfy://` and `generic://` URLs (same format as above; `generic://` accepts `?disabletls=yes` and `?messagekey=`). Other URLs print `notify failed: … not supported here` and nothing is sent. See [Serverless](Serverless).
+### Serverless (Vercel and Cloudflare Workers)
+These cannot run the shoutrrr program, so pulsecheck sends the alert itself with an HTTPS request. It understands the shoutrrr URL format for these services (all example URLs below were checked with `shoutrrr verify`):
+
+| Service | URL |
+|---|---|
+| Telegram | `telegram://BOT_TOKEN@telegram?chats=@channel` |
+| Discord | `discord://TOKEN@WEBHOOK_ID` |
+| Slack webhook | `slack://hook:T0000000-B0000000-XXXXXXXXXXXXXXXX@webhook` |
+| Slack bot | `slack://xoxb:123456789012-1234567890123-TOKEN@CHANNEL_ID` |
+| ntfy | `ntfy://ntfy.sh/topic` (`ntfy://user:pass@host/topic`, `?scheme=http`) |
+| Gotify | `gotify://host/path/TOKEN` (`?disabletls=yes`) |
+| Pushover | `pushover://:API_TOKEN@USER_KEY?devices=phone` |
+| Mattermost | `mattermost://bot@host/HOOK_TOKEN/channel` |
+| Rocket.Chat | `rocketchat://bot@host/TOKEN_A/TOKEN_B/channel` |
+| Google Chat | `googlechat://chat.googleapis.com/v1/spaces/ID/messages?key=K&token=T` |
+| Zulip | `zulip://bot%40host:KEY@host/?stream=alerts&topic=pulsecheck` |
+| Bark | `bark://:DEVICE_KEY@host/` |
+| Any webhook | `generic://host/path` (JSON `{"message": "..."}`; `?disabletls=yes`, `?messagekey=text`) |
+
+Anything else (email, Matrix, Teams, ...) prints `notify failed: ... not supported here` and nothing is sent. For those use the CLI/CI/cron mode, or point `generic://` at your own webhook that forwards the message. See [Serverless](Serverless).
 
 URLs contain secrets: put tokens in environment variables (`${TG_TOKEN}`) or CI secrets, never in the file.
 

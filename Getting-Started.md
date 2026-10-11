@@ -2,6 +2,15 @@
 
 **Language:** English · [فارسی](FA-Getting-Started)
 
+## Fastest: init
+```bash
+uv tool install pulsecheck        # or: pipx install pulsecheck   (after the first PyPI release)
+pulsecheck init                   # config + .env + shoutrrr + cron job
+pulsecheck env                    # put your tokens in the .env file
+pulsecheck validate && pulsecheck test-notify
+```
+See [Commands](Commands) for what each command does.
+
 ## One-line install (Linux)
 ```bash
 curl -fsSL https://raw.githubusercontent.com/arian24b/pulsecheck/main/install.sh | bash
@@ -34,6 +43,8 @@ uv run pulsecheck test-notify     # sends a test message to the global notify ur
 uv run pulsecheck run             # check every site that is due
 uv run pulsecheck run --force     # ignore per-site intervals
 uv run pulsecheck run --fail-on-down   # exit code 1 if any site is down (shows red in CI)
+uv run pulsecheck status          # current state of every site (--json, --md)
+uv run pulsecheck run --tag prod  # only sites tagged prod (also for status and report)
 uv run pulsecheck report          # uptime % and response times
 uv run pulsecheck report --json
 uv run pulsecheck -c other.yml run     # use another config file (put -c before the command)

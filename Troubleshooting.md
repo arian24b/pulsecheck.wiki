@@ -21,5 +21,12 @@
 | `skipped, type 'tcp' is not supported on this platform` | Cloudflare runs HTTP checks only; Vercel also skips `ping`. |
 | Cloudflare run stops with "exceeded CPU time" | The Free plan gives 10 ms CPU per cron run. Use the Paid plan. |
 | Cloudflare KV write errors after some hours | Free KV allows 1,000 writes per day; a 1-minute cron needs 1,440. Use 2+ minutes or the Paid plan. |
+| `config error: ...: unknown key(s) [...]` | A key is misspelled or does not exist. The message names the key and where it is. |
+| No certificate warning | `ssl_warn_days` is only for https sites, and the certificate must expire in fewer days than the value. It also does not run on Cloudflare. |
+| Reminders do not repeat | `remind_every` is in minutes and starts after the first `down` alert; alerts during a maintenance window are dropped. |
+| `no config found. Run \`pulsecheck init\`` | There is no `./pulsecheck.yml` and no `~/.config/pulsecheck/pulsecheck.yml`. Run `pulsecheck init` or pass `-c FILE`. |
+| `env var X is not set` although I filled `.env` | The `.env` must sit **next to the config file** and the line must be `X=value` (empty values count as not set). `pulsecheck env` shows which are still empty. |
+| `pulsecheck init` says crontab not found | Install cron (`sudo apt install cron`), or use `--no-cron` and a systemd timer. |
+| OpenTelemetry: `otel export failed: HTTP 4xx` | Wrong endpoint or auth header. The endpoint is the base URL (for example port 4318); `/v1/metrics` and `/v1/logs` are added for you. |
 
 Debug tip: `uv run pulsecheck run --force` prints one line per site with status, time and error.

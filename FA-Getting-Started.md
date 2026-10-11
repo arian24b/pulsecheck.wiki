@@ -4,6 +4,15 @@
 
 **زبان:** [English](Getting-Started) · فارسی
 
+## سریع‌ترین راه: init
+```bash
+uv tool install pulsecheck        # یا: pipx install pulsecheck   (بعد از اولین انتشار در PyPI)
+pulsecheck init                   # تنظیمات + .env + shoutrrr + cron job
+pulsecheck env                    # توکن‌ها را در فایل .env بنویسید
+pulsecheck validate && pulsecheck test-notify
+```
+کار هر دستور در صفحه [دستورها](FA-Commands) آمده است.
+
 ## نصب با یک دستور (لینوکس)
 ```bash
 curl -fsSL https://raw.githubusercontent.com/arian24b/pulsecheck/main/install.sh | bash
@@ -36,6 +45,8 @@ uv run pulsecheck test-notify     # پیام آزمایشی به آدرس‌ها
 uv run pulsecheck run             # همه سایت‌هایی که نوبتشان است را بررسی می‌کند
 uv run pulsecheck run --force     # interval هر سایت را نادیده می‌گیرد
 uv run pulsecheck run --fail-on-down   # اگر سایتی down باشد کد خروج ۱ می‌دهد (در CI قرمز می‌شود)
+uv run pulsecheck status          # وضعیت فعلی همه سایت‌ها (--json و --md)
+uv run pulsecheck run --tag prod  # فقط سایت‌های با برچسب prod (برای status و report هم هست)
 uv run pulsecheck report          # درصد آپتایم و زمان پاسخ
 uv run pulsecheck report --json
 uv run pulsecheck -c other.yml run     # فایل تنظیم دیگر (گزینه -c را قبل از دستور بنویسید)

@@ -37,7 +37,26 @@ shoutrrr docs telegram   # گزینه‌های یک سرویس
 shoutrrr verify --url "<url>"   # بررسی آدرس بدون ارسال
 shoutrrr generate telegram      # ساخت آدرس به‌صورت تعاملی
 ```
-**Vercel و Cloudflare Workers** نمی‌توانند shoutrrr را اجرا کنند، پس هشدار را با فراخوانی ساده HTTPS می‌فرستند و فقط آدرس‌های `telegram://`، `discord://`، `ntfy://` و `generic://` را می‌شناسند (همان قالب بالا؛ `generic://` گزینه‌های `?disabletls=yes` و `?messagekey=` را می‌پذیرد). آدرس‌های دیگر پیام `notify failed: … not supported here` چاپ می‌کنند و چیزی ارسال نمی‌شود. بخش [سرورلس](FA-Serverless) را ببینید.
+### سرورلس (Vercel و Cloudflare Workers)
+این‌ها نمی‌توانند برنامه shoutrrr را اجرا کنند، پس pulsecheck هشدار را خودش با یک درخواست HTTPS می‌فرستد. قالب آدرس shoutrrr را برای این سرویس‌ها می‌شناسد (همه نمونه‌های زیر با `shoutrrr verify` بررسی شده‌اند):
+
+| سرویس | آدرس |
+|---|---|
+| تلگرام | `telegram://BOT_TOKEN@telegram?chats=@channel` |
+| دیسکورد | `discord://TOKEN@WEBHOOK_ID` |
+| وب‌هوک اسلک | `slack://hook:T0000000-B0000000-XXXXXXXXXXXXXXXX@webhook` |
+| بات اسلک | `slack://xoxb:123456789012-1234567890123-TOKEN@CHANNEL_ID` |
+| ntfy | `ntfy://ntfy.sh/topic` (`ntfy://user:pass@host/topic` و `?scheme=http`) |
+| Gotify | `gotify://host/path/TOKEN` (`?disabletls=yes`) |
+| Pushover | `pushover://:API_TOKEN@USER_KEY?devices=phone` |
+| Mattermost | `mattermost://bot@host/HOOK_TOKEN/channel` |
+| Rocket.Chat | `rocketchat://bot@host/TOKEN_A/TOKEN_B/channel` |
+| Google Chat | `googlechat://chat.googleapis.com/v1/spaces/ID/messages?key=K&token=T` |
+| Zulip | `zulip://bot%40host:KEY@host/?stream=alerts&topic=pulsecheck` |
+| Bark | `bark://:DEVICE_KEY@host/` |
+| هر وب‌هوک | `generic://host/path` (بدنه JSON به شکل `{"message": "..."}`؛ `?disabletls=yes` و `?messagekey=text`) |
+
+هر چیز دیگر (ایمیل، Matrix، Teams و …) پیام `notify failed: ... not supported here` چاپ می‌کند و چیزی نمی‌رود. برای آن‌ها از حالت CLI/CI/cron استفاده کنید یا `generic://` را به وب‌هوک خودتان که پیام را ادامه می‌دهد وصل کنید. بخش [سرورلس](FA-Serverless) را ببینید.
 
 آدرس‌ها حاوی اطلاعات محرمانه‌اند: توکن‌ها را در متغیر محیطی (`${TG_TOKEN}`) یا secret سیستم CI نگه دارید، نه داخل فایل.
 
