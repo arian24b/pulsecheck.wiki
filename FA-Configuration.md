@@ -70,6 +70,18 @@ sites:
 - `ssl_warn_days: 14` در هر بررسی گواهی https را می‌خواند. اگر کمتر از ۱۴ روز مانده باشد هشدار `ssl_warn` می‌آید، حداکثر روزی یک‌بار (یا هر `remind_every` دقیقه، اگر تنظیم کرده باشید). گواهی منقضی‌شده بررسی را با پیام `TLS certificate has expired` شکست می‌دهد و مثل یک `down` عادی رفتار می‌شود.
 - کلید ناشناخته در هر جای فایل خطا است، پس `validate` غلط‌های املایی را پیدا می‌کند.
 
+## IPv4 و IPv6
+به‌طور پیش‌فرض سیستم‌عامل خانواده‌ی آدرس را انتخاب می‌کند. اگر می‌خواهید عمداً یک خانواده را بسنجید، روی سایت `ip_version` بگذارید:
+
+```yaml
+sites:
+  - {name: web-v4, url: "https://example.com", ip_version: 4}
+  - {name: web-v6, url: "https://example.com", ip_version: 6}   # اگر سرور رکورد AAAA نداشته باشد یا IPv6 در دسترس نباشد، down می‌شود
+  - {name: dns-v6, type: tcp, host: "2001:4860:4860::8888", port: 53}   # آدرس IPv6 مستقیم به ip_version نیاز ندارد
+  - {name: gateway-v6, type: ping, host: gw.example.com, ip_version: 6}  # دستور `ping -6` اجرا می‌شود
+```
+این کلید برای `http`، `tcp`، `ping` و بررسی گواهی (`ssl_warn_days`) کار می‌کند. اگر برای یک سرور دو ورودی بگذارید، یکی برای هر خانواده، می‌فهمید مشکل از کدام طرف است. اگر ماشینی که pulsecheck روی آن اجرا می‌شود مسیر IPv6 نداشته باشد، سایتِ `ip_version: 6` down گزارش می‌شود و خطا دلیلش را می‌گوید (`Network is unreachable`، `Address family for hostname not supported` یا `Name or service not known`). Cloudflare Workers نمی‌تواند خانواده را انتخاب کند، برای همین این سایت‌ها آنجا رد می‌شوند.
+
 ## برچسب و وضعیت
 به سایت‌ها `tags: [prod]` بدهید و دستورها را با `--tag prod` محدود کنید (`run`، `status`، `report`).
 `pulsecheck status` وضعیت فعلی همه‌ی سایت‌ها را چاپ می‌کند: با `--json` برای اسکریپت، با `--md` برای جدول مارک‌دان (مثلاً برای نوشتن در `$GITHUB_STEP_SUMMARY`). داشبوردی وجود ندارد و جای آن همین دستور است. روی Vercel همین اطلاعات در `GET /api/status` و روی Cloudflare در `GET /status` است و هر دو توکن می‌خواهند ([سرورلس](FA-Serverless)).

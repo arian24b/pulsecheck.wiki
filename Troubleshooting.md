@@ -28,5 +28,7 @@
 | `env var X is not set` although I filled `.env` | The `.env` must sit **next to the config file** and the line must be `X=value` (empty values count as not set). `pulsecheck env` shows which are still empty. |
 | `pulsecheck init` says crontab not found | Install cron (`sudo apt install cron`), or use `--no-cron` and a systemd timer. |
 | OpenTelemetry: `otel export failed: HTTP 4xx` | Wrong endpoint or auth header. The endpoint is the base URL (for example port 4318); `/v1/metrics` and `/v1/logs` are added for you. |
+| An `ip_version: 6` site is always down | This machine or runner has no IPv6 connectivity, or the host has no AAAA record. Try `curl -6 -I <url>` from the same place. GitHub-hosted runners may not have IPv6, so use cron on your own server for IPv6 checks. |
+| `skipped, ip_version is not supported on Cloudflare` | Cloudflare's `fetch` picks the address family itself. Run IPv6 checks from the CLI, cron or Vercel. |
 
 Debug tip: `uv run pulsecheck run --force` prints one line per site with status, time and error.

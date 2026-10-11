@@ -17,6 +17,7 @@ pulsecheck can run on **Vercel** (cron job + Python function) and **Cloudflare W
 | HTTP checks | yes | yes | yes |
 | TLS certificate expiry | yes | yes | **no** (not visible to `fetch`) |
 | TCP checks | yes | yes | **no** (skipped) |
+| `ip_version` (force IPv4 / IPv6) | yes | yes, if the function has that connectivity (not tested) | **no** (those sites are skipped) |
 | Ping checks | yes | **no** (no `ping` in the function) | **no** (skipped) |
 | Alerts | all shoutrrr services | built-in senders for 12 services, **plus the real shoutrrr** (downloaded on first use) for everything else | built-in senders for 12 services only ([list](Notifications)) |
 | State | SQLite file | Upstash Redis (REST) | Workers KV |

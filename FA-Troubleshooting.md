@@ -30,6 +30,8 @@
 | `.env` را پر کرده‌ام ولی باز `env var X is not set` می‌گیرم | `.env` باید **کنار فایل تنظیم** باشد و هر خط به شکل `X=value`. مقدار خالی یعنی تنظیم نشده. `pulsecheck env` نشان می‌دهد کدام متغیرها هنوز خالی‌اند. |
 | `pulsecheck init` می‌گوید crontab پیدا نشد | cron را نصب کنید (`sudo apt install cron`)، یا از `--no-cron` و یک systemd timer استفاده کنید. |
 | OpenTelemetry: `otel export failed: HTTP 4xx` | endpoint یا هدر احراز هویت غلط است. endpoint آدرس پایه است (مثلاً با پورت ۴۳۱۸) و `/v1/metrics` و `/v1/logs` خودکار به آن اضافه می‌شود. |
+| سایتِ `ip_version: 6` همیشه down است | این ماشین یا runner اتصال IPv6 ندارد، یا سرور رکورد AAAA ندارد. از همان‌جا `curl -6 -I <url>` را امتحان کنید. ممکن است runnerهای گیت‌هاب IPv6 نداشته باشند؛ برای بررسی IPv6 از cron روی سرور خودتان استفاده کنید. |
+| `skipped, ip_version is not supported on Cloudflare` | `fetch` در Cloudflare خودش خانواده‌ی آدرس را انتخاب می‌کند. بررسی‌های IPv6 را با CLI، cron یا Vercel انجام دهید. |
 
 برای اشکال‌زدایی `pulsecheck run --force` را اجرا کنید؛ برای هر سایت یک خط با وضعیت، زمان و خطا چاپ می‌کند.
 

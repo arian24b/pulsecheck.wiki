@@ -47,6 +47,7 @@ Common keys (every type):
 | `max_response_ms` | int \| null | off | A successful check slower than this counts as a **failure** |
 | `slow_ms` | int \| null | off | A successful check at least this slow is `degraded` (sends a `degraded` alert on change) |
 | `remind_every` | int (minutes) | `0` (off) | While down, repeat the alert (message key `reminder`) every N minutes. Also the minimum gap between certificate warnings (default once a day) |
+| `ip_version` | `4` \| `6` \| null | system default | Connect only over IPv4 or IPv6, for `http`, `tcp`, `ping` and the certificate check. A host with no address of that family is reported down (for example `Address family for hostname not supported`); there is no silent fallback. IPv6 literals work without this key: `url: http://[2001:db8::1]/`, `host: 2001:db8::1`. Skipped on Cloudflare |
 | `tags` | list of str | `[]` | Labels for `--tag`, and `{tags}` in messages and metrics |
 | `notify` | [notify](#notify) \| null | global | Per-site alert targets |
 | `messages` | mapping | `{}` | Per-site alert texts (beat the global `messages`) |
@@ -161,6 +162,7 @@ sites:
 | `type: tcp` | yes | yes | skipped |
 | `type: ping` | yes | skipped | skipped |
 | `ssl_warn_days` | yes | yes | ignored |
+| `ip_version` | yes | yes, if the platform has that connectivity (not tested) | site skipped |
 | `state_file`, `shoutrrr_bin`, `shoutrrr_image` | yes | ignored | ignored |
 | `notify.urls` | any shoutrrr URL | built-in 12 services, others via downloaded shoutrrr | built-in 12 services |
 | everything else | yes | yes | yes |

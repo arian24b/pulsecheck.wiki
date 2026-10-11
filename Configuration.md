@@ -68,6 +68,18 @@ sites:
 - `ssl_warn_days: 14` checks the https certificate on every check. When fewer than 14 days remain you get an `ssl_warn` alert, at most once a day (or every `remind_every` minutes if set). If the certificate has expired the check fails with `TLS certificate has expired`, which is a normal `down`.
 - Unknown keys anywhere in the file are errors, so typos are caught by `validate`.
 
+## IPv4 and IPv6
+By default the operating system picks the address family. To check one family on purpose, set `ip_version` on the site:
+
+```yaml
+sites:
+  - {name: web-v4, url: "https://example.com", ip_version: 4}
+  - {name: web-v6, url: "https://example.com", ip_version: 6}   # down if the host has no AAAA record or IPv6 is unreachable
+  - {name: dns-v6, type: tcp, host: "2001:4860:4860::8888", port: 53}   # an IPv6 literal needs no ip_version
+  - {name: gateway-v6, type: ping, host: gw.example.com, ip_version: 6}  # runs `ping -6`
+```
+It applies to `http`, `tcp`, `ping` and the certificate check (`ssl_warn_days`). Giving the same host two entries, one per family, tells you which side broke. If the machine running pulsecheck has no IPv6 route, an `ip_version: 6` site is reported down; the error says why (`Network is unreachable`, `Address family for hostname not supported`, or `Name or service not known`). Cloudflare Workers cannot choose a family, so those sites are skipped there.
+
 ## Tags and status
 Give sites `tags: [prod]` and limit commands with `--tag prod` (`run`, `status`, `report`).
 `pulsecheck status` prints the current state of every site (`--json` for scripts, `--md` for a markdown table, for example to append to `$GITHUB_STEP_SUMMARY`). There is no dashboard; this is the status view. On Vercel it is `GET /api/status`, on Cloudflare `GET /status` (both need the token, see [Serverless](Serverless)).
