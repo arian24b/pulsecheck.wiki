@@ -10,6 +10,7 @@ pulsecheck checks your websites, TCP ports and hosts on a schedule and sends ale
 | [Configuration](Configuration) | Every YAML key, defaults, how alerts are decided |
 | [Notifications](Notifications) | shoutrrr install, URL examples, routing |
 | [Scheduling](Scheduling) | GitHub Actions, GitLab CI, cron |
+| [Serverless](Serverless) | Vercel and Cloudflare Workers: setup and platform limits |
 | [Troubleshooting](Troubleshooting) | Common problems |
 
 ## How a run works

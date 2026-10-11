@@ -12,6 +12,7 @@ pulsecheck وب‌سایت‌ها، پورت‌های TCP و میزبان‌ها
 | [تنظیمات](FA-Configuration) | همه کلیدهای YAML، مقادیر پیش‌فرض، نحوه تصمیم‌گیری برای هشدار |
 | [اعلان‌ها](FA-Notifications) | نصب shoutrrr، نمونه آدرس‌ها، مسیردهی |
 | [زمان‌بندی](FA-Scheduling) | GitHub Actions، GitLab CI، cron |
+| [سرورلس](FA-Serverless) | Vercel و Cloudflare Workers: راه‌اندازی و محدودیت‌های پلتفرم‌ها |
 | [عیب‌یابی](FA-Troubleshooting) | مشکلات رایج |
 
 ## هر اجرا چگونه کار می‌کند
