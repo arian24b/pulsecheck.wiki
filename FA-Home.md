@@ -10,10 +10,12 @@ pulsecheck وب‌سایت‌ها، پورت‌های TCP و میزبان‌ها
 |---|---|
 | [شروع سریع](FA-Getting-Started) | نصب، اولین تنظیمات، اولین اجرا |
 | [دستورها](FA-Commands) | init، env، validate، test-notify، run، status، report، update |
+| [مرجع YAML](FA-YAML-Reference) | هر کلید: نوع، پیش‌فرض، قواعد، پشتیبانی پلتفرم‌ها، کدهای خروج |
 | [تنظیمات](FA-Configuration) | همه کلیدهای YAML، مقادیر پیش‌فرض، نحوه تصمیم‌گیری برای هشدار |
 | [اعلان‌ها](FA-Notifications) | نصب shoutrrr، نمونه آدرس‌ها، مسیردهی |
 | [زمان‌بندی](FA-Scheduling) | GitHub Actions، GitLab CI، cron |
 | [سرورلس](FA-Serverless) | Vercel و Cloudflare Workers: راه‌اندازی و محدودیت‌های پلتفرم‌ها |
+| [یادداشت‌های طراحی](FA-Design-Notes) | چگونه ساخته شده، چه یاد گرفتیم، چه چیزی تست شده |
 | [عیب‌یابی](FA-Troubleshooting) | مشکلات رایج |
 
 ## هر اجرا چگونه کار می‌کند

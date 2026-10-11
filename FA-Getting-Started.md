@@ -4,20 +4,21 @@
 
 **زبان:** [English](Getting-Started) · فارسی
 
-## سریع‌ترین راه: init
+## نصب
+بسته در PyPI با نام **`pulsecheckcli`** است؛ دستوری که نصب می‌کند **`pulsecheck`** است.
 ```bash
-uv tool install pulsecheck        # یا: pipx install pulsecheck   (بعد از اولین انتشار در PyPI)
+uv tool install pulsecheckcli     # یا: pipx install pulsecheckcli   (بعد از اولین انتشار در PyPI)
 pulsecheck init                   # تنظیمات + .env + shoutrrr + cron job
 pulsecheck env                    # توکن‌ها را در فایل .env بنویسید
 pulsecheck validate && pulsecheck test-notify
 ```
-کار هر دستور در صفحه [دستورها](FA-Commands) آمده است.
+کار هر دستور در صفحه [دستورها](FA-Commands) و همه کلیدهای تنظیم در [مرجع YAML](FA-YAML-Reference) آمده است.
 
-## نصب با یک دستور (لینوکس)
+### یک دستور (لینوکس)
 ```bash
 curl -fsSL https://raw.githubusercontent.com/arian24b/pulsecheck/main/install.sh | bash
 ```
-این اسکریپت در صورت نبودن uv آن را نصب می‌کند، کد را در `~/.local/share/pulsecheck` می‌گذارد، دستور `pulsecheck` را در `~/.local/bin` می‌سازد، shoutrrr را آماده می‌کند (image داکر اگر Docker کار کند، وگرنه فایل اجرایی) و فایل `~/.config/pulsecheck/pulsecheck.yml` را می‌سازد. برای به‌روزرسانی دوباره اجرایش کنید. بعد: `pulsecheck -c ~/.config/pulsecheck/pulsecheck.yml validate`. تنظیمات اسکریپت (`PULSECHECK_HOME`، `PULSECHECK_BIN`، `PULSECHECK_CONFIG`، `PULSECHECK_REF`، `SHOUTRRR_VERSION`، `PULSECHECK_SHOUTRRR=binary`) بالای فایل `install.sh` توضیح داده شده است.
+در صورت نبودن `uv` آن را نصب می‌کند، `uv tool install --upgrade pulsecheckcli` را اجرا می‌کند (تا اولین انتشار در PyPI به‌جایش از مخزن گیت‌هاب نصب می‌کند) و بعد `pulsecheck init` را اجرا می‌کند. اگر ترمینال در دسترس باشد `init` قبل از دانلود shoutrrr و افزودن cron job می‌پرسد؛ بدون ترمینال با `--yes` اجرا می‌شود. آرگومان‌های اضافه به `init` می‌رسند: `... | bash -s -- --no-cron`. برای نصب چیز دیگری `PULSECHECK_SOURCE` را بگذارید، مثلاً `PULSECHECK_SOURCE=git+https://github.com/arian24b/pulsecheck@main`. برای ارتقا دوباره اجرایش کنید (یا `pulsecheck update`).
 
 ## نصب دستی
 ### پیش‌نیازها

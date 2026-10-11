@@ -2,7 +2,7 @@
 
 **Language:** English · [فارسی](FA-Configuration)
 
-Default file name: `pulsecheck.yml` (change with `-c`). Any `${NAME}` inside a value is replaced with the environment variable `NAME`. A missing variable is an error, so keep secrets out of the file.
+Every key with its type and default is in the [YAML reference](YAML-Reference). Default file name: `pulsecheck.yml` (change with `-c`). Any `${NAME}` inside a value is replaced with the environment variable `NAME`. A missing variable is an error, so keep secrets out of the file.
 
 > Inside inline `{ ... }` mappings, quote values that contain `${VAR}`: `{name: api, url: "https://x.example.com/${TOKEN}"}`.
 

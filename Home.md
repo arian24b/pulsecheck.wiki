@@ -8,10 +8,12 @@ pulsecheck checks your websites, TCP ports and hosts on a schedule and sends ale
 |---|---|
 | [Getting started](Getting-Started) | Install, first config, first run |
 | [Commands](Commands) | init, env, validate, test-notify, run, status, report, update |
+| [YAML reference](YAML-Reference) | Every key: type, default, rules, platform support, exit codes |
 | [Configuration](Configuration) | Every YAML key, defaults, how alerts are decided |
 | [Notifications](Notifications) | shoutrrr install, URL examples, routing |
 | [Scheduling](Scheduling) | GitHub Actions, GitLab CI, cron |
 | [Serverless](Serverless) | Vercel and Cloudflare Workers: setup and platform limits |
+| [Design notes](Design-Notes) | How it is built, what was learned, what is tested |
 | [Troubleshooting](Troubleshooting) | Common problems |
 
 ## How a run works

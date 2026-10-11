@@ -41,9 +41,9 @@ pulsecheck [-c FILE] <command>
 پیام `test` را به آدرس‌های هشدار سراسری و آدرس‌های `notify` سطح سایت (هر کدام یک‌بار) و در صورت تنظیم به endpoint مربوط به OpenTelemetry می‌فرستد. برای هر کانال `sent` یا `FAILED` همراه دلیل چاپ می‌شود؛ اگر یکی شکست بخورد کد خروج ۱ است.
 
 ## update
-می‌فهمد pulsecheck چگونه نصب شده و ارتقای مناسب را اجرا می‌کند: `uv tool upgrade pulsecheck`، `pipx upgrade pulsecheck`، `git pull` برای clone ساخته‌شده با `install.sh` یا `pip install --upgrade pulsecheck`. دستور را قبل از اجرا چاپ می‌کند.
+می‌فهمد pulsecheck چگونه نصب شده و ارتقای مناسب را اجرا می‌کند: `uv tool upgrade pulsecheckcli`، `pipx upgrade pulsecheckcli`، `git pull` برای clone ساخته‌شده با `install.sh` یا `pip install --upgrade pulsecheckcli`. دستور را قبل از اجرا چاپ می‌کند.
 
 ## نصب از PyPI
-بعد از انتشار اولین نسخه: `uv tool install pulsecheck` (یا `pipx install pulsecheck`) و بعد `pulsecheck init`. نسخه‌ها از گیت‌هاب با PyPI Trusted Publisher منتشر می‌شوند (هیچ توکنی ذخیره نمی‌شود).
+بعد از انتشار اولین نسخه: `uv tool install pulsecheckcli` (یا `pipx install pulsecheckcli`) و بعد `pulsecheck init`. پروژه PyPI با نام `pulsecheckcli` است؛ دستور همچنان `pulsecheck` است. نسخه‌ها از گیت‌هاب با PyPI Trusted Publisher منتشر می‌شوند (هیچ توکنی ذخیره نمی‌شود).
 
 </div>

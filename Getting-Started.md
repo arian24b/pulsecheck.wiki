@@ -2,20 +2,21 @@
 
 **Language:** English · [فارسی](FA-Getting-Started)
 
-## Fastest: init
+## Install
+The package on PyPI is called **`pulsecheckcli`**; the command it installs is **`pulsecheck`**.
 ```bash
-uv tool install pulsecheck        # or: pipx install pulsecheck   (after the first PyPI release)
+uv tool install pulsecheckcli     # or: pipx install pulsecheckcli   (available after the first PyPI release)
 pulsecheck init                   # config + .env + shoutrrr + cron job
 pulsecheck env                    # put your tokens in the .env file
 pulsecheck validate && pulsecheck test-notify
 ```
-See [Commands](Commands) for what each command does.
+See [Commands](Commands) for what each command does and [YAML reference](YAML-Reference) for every config key.
 
-## One-line install (Linux)
+### One line (Linux)
 ```bash
 curl -fsSL https://raw.githubusercontent.com/arian24b/pulsecheck/main/install.sh | bash
 ```
-It installs uv if missing, puts the code in `~/.local/share/pulsecheck`, adds a `pulsecheck` command to `~/.local/bin`, prepares shoutrrr (docker image if Docker works, otherwise the binary) and creates `~/.config/pulsecheck/pulsecheck.yml`. Run it again to update. Then use `pulsecheck -c ~/.config/pulsecheck/pulsecheck.yml validate`. Settings for the script (`PULSECHECK_HOME`, `PULSECHECK_BIN`, `PULSECHECK_CONFIG`, `PULSECHECK_REF`, `SHOUTRRR_VERSION`, `PULSECHECK_SHOUTRRR=binary`) are listed at the top of `install.sh`.
+It installs `uv` if missing, runs `uv tool install --upgrade pulsecheckcli` (until the first PyPI release it installs from the GitHub repository instead), then runs `pulsecheck init`. If a terminal is available, `init` asks before it downloads shoutrrr and adds the cron job; without one it runs with `--yes`. Extra arguments go to `init`: `... | bash -s -- --no-cron`. To install something else set `PULSECHECK_SOURCE`, for example `PULSECHECK_SOURCE=git+https://github.com/arian24b/pulsecheck@main`. Run it again to upgrade (or use `pulsecheck update`).
 
 ## Manual install
 ### Requirements

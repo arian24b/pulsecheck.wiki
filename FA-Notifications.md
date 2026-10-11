@@ -12,7 +12,7 @@ pulsecheck برای هر آدرس دستور `shoutrrr send --url <url> --messag
 | `docker` | همیشه image داکر |
 | یک مسیر، مثل `/usr/local/bin/shoutrrr` | همیشه همان فایل اجرایی |
 
-`shoutrrr_image` (پیش‌فرض `nickfedor/shoutrrr:0.21.2`) image را مشخص می‌کند؛ اولین ارسال آن را دانلود می‌کند. بدون Docker فایل اجرایی را از [صفحه releases](https://github.com/nicholas-fedor/shoutrrr/releases) نصب کنید (`install.sh` این کار را خودش می‌کند):
+`shoutrrr_image` (پیش‌فرض `nickfedor/shoutrrr:0.21.2`) image را مشخص می‌کند؛ اولین ارسال آن را دانلود می‌کند. بدون Docker فایل اجرایی را از [صفحه releases](https://github.com/nicholas-fedor/shoutrrr/releases) نصب کنید (`pulsecheck init` این کار را خودش می‌کند):
 
 ```bash
 curl -fsSL https://github.com/nicholas-fedor/shoutrrr/releases/download/v0.21.2/shoutrrr_linux_amd64_0.21.2.tar.gz | sudo tar xz -C /usr/local/bin shoutrrr

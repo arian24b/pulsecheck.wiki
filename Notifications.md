@@ -10,7 +10,7 @@ pulsecheck calls `shoutrrr send --url <url> --message <text>` for every URL. How
 | `docker` | Always the docker image |
 | a path, e.g. `/usr/local/bin/shoutrrr` | Always that binary |
 
-`shoutrrr_image` (default `nickfedor/shoutrrr:0.21.2`) chooses the image; the first send pulls it. Without Docker, install the binary from the [releases page](https://github.com/nicholas-fedor/shoutrrr/releases) (`install.sh` does this for you):
+`shoutrrr_image` (default `nickfedor/shoutrrr:0.21.2`) chooses the image; the first send pulls it. Without Docker, install the binary from the [releases page](https://github.com/nicholas-fedor/shoutrrr/releases) (`pulsecheck init` does this for you):
 
 ```bash
 curl -fsSL https://github.com/nicholas-fedor/shoutrrr/releases/download/v0.21.2/shoutrrr_linux_amd64_0.21.2.tar.gz | sudo tar xz -C /usr/local/bin shoutrrr
