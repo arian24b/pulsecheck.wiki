@@ -22,6 +22,17 @@ pulsecheck یک‌بار اجرا می‌شود و تمام می‌شود. با�
 - گیت‌هاب ممکن است اجرای زمان‌بندی‌شده را چند دقیقه عقب بیندازد، و اگر ۶۰ روز در مخزن فعالیتی نباشد زمان‌بندی را غیرفعال می‌کند.
 - مخزن اصلی `pulsecheck` هم یک `monitor.yml` دارد که از کد منبع checkout شده استفاده می‌کند (`uv run`)؛ فقط اگر کل پروژه را clone کرده‌اید به کارتان می‌آید.
 
+### اگر زمان‌بندی اجرا نمی‌شود: cron بیرونی
+`schedule` خود گیت‌هاب تضمینی نیست. مخزن‌های تازه یا کم‌فعالیت ممکن است ساعت‌ها هیچ اجرای زمان‌بندی‌شده‌ای نگیرند و اجرای `*/5` اغلب عقب می‌افتد یا حذف می‌شود. workflow قالب `repository_dispatch` (با نوع رویداد `pulsecheck`) را هم می‌پذیرد، پس هر زمان‌بند بیرونی (cron-job.org، crontab یک سرور، Cloudflare Cron) می‌تواند آن را راه بیندازد:
+```bash
+curl -X POST \
+  -H "Authorization: Bearer $GITHUB_PAT" \
+  -H "Accept: application/vnd.github+json" \
+  https://api.github.com/repos/OWNER/REPO/dispatches \
+  -d '{"event_type":"pulsecheck"}'
+```
+توکن به دسترسی `repo` (classic) یا *Contents: write* (fine-grained، فقط همان مخزن) نیاز دارد. هر ۵ دقیقه صدایش بزنید؛ `concurrency: monitor` از هم‌پوشانی جلوگیری می‌کند. `schedule` داخلی را هم می‌توانید نگه دارید.
+
 ## GitLab CI
 1. مخزن را در GitLab بگذارید و `pulsecheck.yml` خودتان را commit کنید.
 2. در **Build ← Pipeline schedules ← New schedule** یک زمان‌بندی با cron برابر `*/5 * * * *` بسازید.

@@ -20,6 +20,17 @@ Notes
 - GitHub may delay scheduled runs by several minutes and disables schedules in repositories with no activity for 60 days.
 - The main `pulsecheck` repository also contains a `monitor.yml` that uses the checked-out source (`uv run`); use it only if you cloned the whole project.
 
+### If the schedule never fires: use an external cron
+GitHub's own `schedule` trigger is best effort. New or quiet repositories may get no scheduled runs for hours, and `*/5` runs are often delayed or skipped. The template's workflow also accepts `repository_dispatch` (event type `pulsecheck`), so any external scheduler (cron-job.org, a server's crontab, Cloudflare Cron) can start it:
+```bash
+curl -X POST \
+  -H "Authorization: Bearer $GITHUB_PAT" \
+  -H "Accept: application/vnd.github+json" \
+  https://api.github.com/repos/OWNER/REPO/dispatches \
+  -d '{"event_type":"pulsecheck"}'
+```
+The token needs `repo` scope (classic) or *Contents: write* (fine-grained, that repository only). Run it every 5 minutes; `concurrency: monitor` stops overlapping runs. You can keep the built-in `schedule` as well.
+
 ## GitLab CI
 1. Push the repository to GitLab and commit your `pulsecheck.yml`.
 2. **Build → Pipeline schedules → New schedule**, cron `*/5 * * * *`.
